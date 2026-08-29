@@ -1,0 +1,449 @@
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <style>
+        /* 1) make the overall section tall enough */
+        #scrolly {
+            position: relative;
+            padding: 1rem;
+        }
+
+        /* 2) stick the graphic in place */
+        .sticky-thing {
+            position: -webkit-sticky;
+            position: sticky;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            margin: 0;
+            z-index: -1;
+            top: 0;
+            height: 100vh;
+
+            /* transform: scale(0.98); */
+
+            /* Center everything inside */
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* 3) space out each step */
+        .scrolly-overlay {
+            position: relative;
+            padding: 0;
+            max-width: 28rem;
+            /* min-width: 28rem; */
+            margin: 0 auto;
+            z-index: 1;
+        }
+
+        .step {
+            margin: 0 auto 2rem auto;
+            margin-bottom: 25rem;
+            background-color: #fff;
+            color: black;
+        }
+
+        .step p {
+            text-align: left;
+            padding: 1rem;
+            font-family: Georgia, serif;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .hidden {
+            opacity: 0 !important;
+            pointer-events: none;
+        }
+
+        .spacer_margin {
+            margin-bottom: 0 !important;
+        }
+
+        .transparent {
+            color: transparent;
+            background-color: transparent;
+        }
+
+        /* make sure transforms won’t jump until you add the “-transform” class */
+        .g-minor-paint,
+        .g-minor-unsanitary,
+        .g-minor-plumbing {
+            transition: transform 1s ease, opacity 0.4s ease;
+            transform: translate(0, 0);
+            /* default in‑place */
+        }
+
+        /* offscreen / stacked but invisible until we remove .hidden */
+        .paint-transform {
+            transform: translate(-20px, -100px);
+        }
+
+        .unsanitary-transform {
+            transform: translate(20px, -100px);
+        }
+
+        .plumbing-transform {
+            transform: translate(0px, -100px);
+        }
+
+        .fade_out {
+            opacity: 0;
+            /* animate toward fully transparent */
+            visibility: visible;
+            transition:
+                opacity 0.5s ease,
+                /* fade opacity out */
+                visibility 0s 1s;
+            /* set visibility hidden, but only after 1.5s */
+        }
+
+        .bold {
+            font-weight: bold;
+            padding-bottom: 0;
+            margin-bottom: 0;
+        }
+
+        @media (min-width: 1000px) {
+            #scrolly {
+                display: flex;
+                align-items: flex-start;
+                flex: 1;
+            }
+
+            .step {
+                box-shadow: 0 2px 5px 0 #e4e4e4;
+            }
+
+            .scrolly-overlay {
+                position: relative;
+                padding: 0 1rem;
+                max-width: 25vw;
+                margin-right: 5vw;
+            }
+
+            .sticky-thing {
+                position: sticky;
+                width: 70vw;
+                z-index: 0;
+                height: 100vh;
+            }
+        }
+
+        .map-layer {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        pointer-events: none;
+    }
+
+    .map-layer.visible {
+        opacity: 1;
+    }
+    </style>
+
+</head>
+
+<body>
+    <section id="scrolly">
+        <div class="sticky-thing">
+    <div class="ai2html-container map-layer" data-map="map1">
+        <include src="CB9_et.html"></include>
+    </div>
+    <div class="ai2html-container map-layer" data-map="map2">
+        <include src="msh.html"></include>
+    </div>
+    <div class="ai2html-container map-layer" data-map="map3">
+        <include src="columbiauni.html"></include>
+    </div>
+</div>
+        </div>
+
+        <div class="scrolly-overlay">
+
+            <div class="step" id="spacer">
+            </div>
+
+            <!-- STEP 0: Intro -->
+            <div class="step" id="step-0" data-map="map1">
+                <p>
+                    Columbia University moved uptown in 1897 to its campus in Morningside Heights, one of three West Harlem neighborhoods in Community District 9. The area, which spans 110th Street to 155th Street, is  represented by Community Board 9, the local advisory committee, and its interactions with the University have been shaped by a history of mutual exchange. 
+
+Over the past decade, that relationship has been strained by lawsuits, gate closures, and a controversial expansion promisingresulting in millions of dollars in community benefits. 
+
+                </p>
+            </div>
+
+            <!-- STEP 1: What is a community board? -->
+            <div class="step" id="step-1" data-map="map1">
+                <p class="bold">Community Board</p>
+            </div>
+
+            <div class="step" id="step-2">
+                <p>
+                    Community boards are a grassroots form of New York City government, where community members vote on action items ranging from zoning proposals,  and land use, and liquor applications to local city budget priorities at the local level. These votes are then transmitted to various citywide agenciesthe City Council as advisory recommendations. District needs statements are also submitted to the Department of City Planning to inform budget requests and decisionmaking on local priorities like affordable housing.
+                </p>
+            </div>
+
+            <div class="step" id="step-3" data-map="map1">
+                <p>
+                    CB9 comprises 11 committees covering issues spanning economic development and landmarks and preservation. Its monthly meetings—the , whose dates of which can be found on the Manhattan CB9 calendar—, are open to all New York City residents, who can ask questions to city agency representatives, senior residents, and elected officials. Residents can become board members by meeting eligibility requirements and submitting an official application online.
+                </p>
+            </div>
+
+            <div class="step" id="step-4" data-map="map1">
+                <p>
+                    Each committee is chaired by two board members, who are appointed by the chair of CB9, Victor Edwards. He was elected from a 50-person voluntary board, where members serve  staggered two-year terms and are appointed by Manhattan Borough President Brad Hoylman-Sigal.
+                </p>
+            </div>
+
+            <div class="step" id="step-5" data-map="map1">
+                <p>
+                    At the City Council level, Morningside Heights is represented in Manhattan’s 7th District by Council member Shaun Abreu, CC ’14, who also serves as Majority Leader and Chair of the Committee on Transportation and Infrastructure. Community boards are grassroots advisory bodies that represent local neighborhoods and hold no law-making authority. In comparison, the City Council serves as the legislative branch of city government by passing local laws, approving the city budget, and administering land-use decisions across New York City. Hailing from Washington Heights, Abreu is the first Latino to represent the district. 
+                </p>
+            </div>
+
+            <div class="step" id="step-5a" data-map="map1">
+                <p>
+                    Since taking office, Abreu has spearheaded New York City’s program to expand trash containerization, first piloted in West Harlem in fall 2023 to curb the city’s rat population. Recently, he also led the latest City Council hearing on Romanch’s Law, the bill to ban horse-carriages in New York City. He will be working closely with Community Board 9 to voice his district’s demands in City Hall until the end of his term in January 2030.
+                </p>
+            </div>
+
+            <!-- STEP 6: The Expansion -->
+            <div class="step" id="step-6" data-map="map2">
+                <p class="bold">The Manhattanville expansion</p>
+            </div>
+
+            <div class="step" id="step-7" data-map="map2">
+                <p>
+                    The Manhattanville campus, spanning from 125th to 134th Street, lies north of Morningside. It is the product of a $6.3 billion expansion plan first envisioned in 2003 by Columbia’s then-University President Lee Bollinger.
+                </p>
+            </div>
+
+            <div class="step" id="step-8" data-map="map2">
+                <p>
+                    The plan was struck down by CB9 in September 2007 due to concerns over gentrification.
+                </p>
+            </div>
+
+            <div class="step" id="step-9" data-map="map2">
+                <p>
+                   Columbia has also drawn heavy criticism from community members for its use of eminent domain to acquire private property. As the biggest private landowner in New York City, Columbia is exempt from property taxes.
+                </p>
+            </div>
+
+            <div class="step" id="step-10" data-map="map2">
+                <p>
+                    A year after the construction of the 17-acre Manhattanville project began in 2008, the University signed the West Harlem Community Benefits Agreement with the West Harlem Local Development Corporation, an independent nonprofit designed to distribute $170 million in funds and benefits to the community. 
+                </p>
+            </div>
+
+            <div class="step" id="step-11" data-map="map2">
+                <p>
+                    The document included a multimillion commitment to create and ensure access to public spaces, housing, employment, business development, and educational partnerships for community members—some of which have still not been fulfilled. As of 2023, only $400,000 out of nearly $20 million that has been allocated for holding events in Columbia spaces was spent thus far, an analysis by Spectator found.
+                </p>
+            </div>
+
+            <div class="step" id="step-12" data-map="map2">
+                <p>
+                    “I think generally the perception among neighborhood people is that the university really acts in its self-interest, and there are overtures to the neighborhood. There are funding programs, but fundamentally, we are kind of superfluous,” Dave Robinson, president of the Morningside Heights Community Coalition, said. 
+                </p>
+            </div>
+
+            <!-- STEP 13: Columbia’s Commitments -->
+            <div class="step" id="step-13" data-map="map3">
+                <p class="bold"></p>
+                <p>
+                    One commitment that has been fulfilled is the provision of shuttle services for seniors and residents with disabilities between the campuses.
+                </p>
+            </div>
+
+            <div class="step" id="step-14" data-map="map3">
+                <p>
+                    The Manhattanville campus houses the Columbia Business School, the Lenfest Center for the Arts, and the Zuckerman Mind Brain Behavior Institute. It is still in construction. Phase 2 of the construction will expand the campus to 134th Street between Broadway and 12th Avenue and is set to open in 2030, according to The Eye.
+                </p>
+            </div>
+
+            <div class="step" id="step-15" data-map="map3">
+                <p>
+                    The University’s purchases of new property in the neighborhood for student housing is often cited as the reason for the absence of new affordable housing, according to Robinson.
+                </p>
+            </div>
+
+            <div class="step" id="step-16" data-map="map3">
+                <p>
+                    “Whenever a tenant moves out or dies, it generally goes to Columbia,” Robinson said. “Columbia owns most of the neighborhood. It's taken away over the decades thousands of apartments, and we feel like there needs to be payback to the residents and they've heard that somewhat.” 
+                </p>
+            </div>
+
+            <div class="step" id="step-17" data-map="map3">
+                <p>
+                    In February, the University launched an initiative to expand affordable housing options for the local community, exceeding its previous commitment by designating 12 apartments for tenants unaffiliated with the University. Applications for eight of these affordable housing units closed in May.
+                </p>
+            </div>
+
+            <div class="step" id="step-18" data-map="map3">
+                <p>
+                    “Columbia has long sought to provide housing for students and faculty to reduce the overall demand for housing in the local community,” David Greenberg, executive vice president for University Facilities and Operations, said in a statement on the Facilities website when the first batch of available units were announced in February. “These additional affordable units advance the overall objective to support affordability in the local community within a city facing universal housing cost pressure.” 
+                </p>
+            </div>
+
+            <div class="step" id="step-19" data-map="map3">
+                <p>
+                    The Morningside Heights Community Coalition is a West Harlem-based advocacy organization that was founded in 2016 to counter the Union Theological Seminary and Jewish Theological Seminary’s decision to sell air rights to private developers to build luxury housing. While its demands for affordable housing did not ultimately materialize, it negotiated a community fund from the two seminaries. This is now known as the Morningside Heights Community Fund. It has given out over $650,000 to various not-for-profits in the neighborhood.
+                </p>
+            </div>
+
+            <div class="step" id="step-20" data-map="map3">
+                <p>
+MHCC’s advocacy objectives ever since have included limiting real estate overdevelopment, promoting local affordable housing, supporting small businesses, and preserving the neighborhood’s diversity. Alongside other local NGOs, it receives funding from the West Harlem Development Corporation, which has a grant fund channeled from one of Columbia’s CBA commitments. 
+                </p>
+            </div>
+
+            <div class="step" id="step-21" data-map="map3">
+                <p>
+                    
+While Columbia University rented out 12 vacant apartments to community residents, 11 of whom are non-affiliates, Robinson hopes to see more housing for people in the neighborhood. MHCC also demands that all of the apartments currently occupied by non-affiliates, which tend to be rent stabilized, remain that way.
+                </p>
+            </div>
+
+            <div class="step" id="step-22" data-map="map3">
+                <p>
+                    The Manhattanville campus also includes the Forum, the location of CB9’s monthly General Board meetings, which take place on the third Thursday of every month. Unlike the Morningside Heights campus, The Forum is open to the public. 
+                </p>
+            </div>
+
+            <!-- STEP 23: The Gates -->
+            <div class="step" id="step-23" data-map="map3">
+                <p class="bold">Columbia’s years-long gate closures trigger a lawsuit</p>
+            </div>
+
+            <div class="step" id="step-24" data-map="map3">
+                <p>
+                    The Columbia gates have been closed since 2024. The closure was initially intended to be a temporary response to campus Gaza solidarity encampments but has come to represent Columbia’s relations with its neighbors. 
+                </p>
+            </div>
+
+            <div class="step" id="step-25" data-map="map3">
+                <p>
+                    “It is kind of the symbol of the university’s separation from the community, and it’s enforced separation,” Robinson said. “Even with the ability of people in the immediate neighborhood to access the campus, it feels like a police state, as my wife put it.”
+                </p>
+            </div>
+
+            <div class="step" id="step-26" data-map="map3">
+                <p>
+                    In a June statement to Spectator, a University spokesperson wrote, “We understand the desire to return to an open campus,” adding that, “Our priority is ensuring the safety and security of our University community. Any changes to campus access will be carefully considered with input from our Campus Safety Advisory Committee, which includes students, faculty, and staff.” 
+                </p>
+            </div>
+
+            <div class="step" id="step-27" data-map="map3">
+                <p>
+                    MHCC has been the focal point for local organizing and rallies to reopen the gates. Their next “Open the Gates!” rally will be held on Sept. 8, the first day of classes.
+                </p>
+            </div>
+
+            <div class="step" id="step-28" data-map="map3">
+                <p>
+                    Open only to those with a valid Columbia ID or guest QR code for entry, the gates on 116th Street that shield the 26-acre campus have become a hot-button issue over public and private space and community relations. Community members have criticized the obstruction of pedestrian walkway between Amsterdam and Broadway Avenue caused by the closed-gates, contradicting the 1953 agreement between the university and the city that ceded the passage to Columbia and established the privately owned public space that is now known as “College Walk.” 
+                </p>
+            </div>
+
+            <div class="step" id="step-29" data-map="map3">
+                <p>
+                    This agreement is the premise of a class-action lawsuit, filed by Toby Golick, BC ’66, Law ’69, in January, challenging the closed gates. He is joined by four plaintiffs in the class-action lawsuit, all of whom are senior citizens. They have vocalized the burden caused by the closed gates for their mobility in the neighborhood. 
+
+Community members have also argued that the policy goes against promises in the Community Benefits Agreement, a $150 million binding pact signed by Columbia University and the West Harlem Development Corporation on May 18, 2009, stipulating access to Columbia facilities for community members under Section E on “CU Facilities and Services (also known as In-Kind Benefits).” 
+                </p>
+            </div>
+
+            <div class="step" id="step-30" data-map="map3">
+                <p>
+                    Community members have also argued that the policy goes against promises in the Community Benefits Agreement, a $150 million binding pact signed by Columbia University and the West Harlem Development Corporation on May 18, 2009, stipulating access to Columbia facilities for community members under Section E on “CU Facilities and Services (also known as In-Kind Benefits).” 
+            </div>
+        
+            <div class="step" id="step-31" data-map="map3">
+                <p>
+                The university has responded to community members’ petitions and protests by citing a need to ensure “all of our students feel welcome, safe, and secure on our campus.”
+                </div>
+            
+            <div class="step" id="step-32" data-map="map3">
+                <p>
+                These attitudes may change under new University President Jennifer Mnookin, who stated her commitment to examining Columbia’s ongoing gate closures at a breakfast with West Harlem community members in July.
+            </div>
+
+            <div class="step" id="step-33" data-map="map3">
+                <p>
+                    Robinson commended her “openness to talk to people,” but also expressed his wish to see tangible outcomes from these conversations and more inclusion of local stakeholders. 
+
+                    “We need to be represented in the discussion,” he said.
+
+                </div>
+            
+            <!-- STEP 34: Activism in West Harlem -->
+            <div class="step" id="step-34" data-map="map3">
+                <p class="bold">Activism in West Harlem </p>
+                <p>
+                </p>
+            </div>
+
+            <div class="step" id="step-35" data-map="map3">
+                <p>
+                    West Harlem is home to a host of advocacy organizations, spanning environmental justice to arts development. 
+                </div>
+            
+            <div class="step" id="step-36" data-map="map3">
+                <p>
+                    WE ACT for Environmental Justice, an organization fighting environmental injustice, was founded in 1988 to sue the city over the placement of a wastewater treatment plant in the neighborhood without consulting residents, as well as over the polluting emissions and potent odor released by the plant. The state compensated by converting its rooftop to a green community space. Riverbank State Park, built on top of a wastewater treatment plant, is the third most-visited state park in New York State.
+                </div>
+
+            <div class="step" id="step-37" data-map="map3">
+                <p>
+                    It has also had a long history of academic partnerships with Columbia University researchers at the Mailman School of Public Health, the Lamont Doherty Earth Observatory and the Climate School, with previous projects on the disproportionate impact of air pollution on maternal and children’s health in communities of color, on exposure to pesticides, and on the role of polluting transportation in West Harlem, among others. 
+                </div>
+
+            <div class="step" id="step-38" data-map="map3">
+                <p>
+                    “This is a very strong relationship and very mutually beneficial, and it's been beneficial for the neighborhood and for New York State and for communities of color in general,” Anhthu Hoang, Deputy Director of WE ACT, told Spectator. She added that Columbia’s relationship in the neighborhood has been “mixed” overall, due to the gentrification concerns raised by Columbia’s expansion into Harlem.
+                </div>
+
+            <div class="step" id="step-39" data-map="map3">
+                <p>
+                WE ACT has since been an advocate for climate and energy justice, addressing heat vulnerabilities, sustainable land use and toxic-free products at the city, state and federal levels. It operates through a feedback mechanism consisting of inputs of neighborhood needs. It is one among many activist organizations operating out of West Harlem.
+                </div>
+
+            <div class="step" id="step-40" data-map="map3">
+                <p>
+                Others include The Brotherhood Sister Sol, a youth development and social justice non-profit; the Harlem Arts Alliance, an arts nonprofit that supports and promotes artists and cultural organizations in Harlem; Harlem Grown, a nonprofit transforming empty lots into urban farms, and LiLY, a nonprofit committed to assisting the neighborhood’s population of older adults seeking belonging and connection. They each present volunteer opportunities for Columbia students. 
+                </div>
+
+            <div class="step" id="step-41" data-map="map3">
+                <p>
+                At the cusp of a new academic year presided by a new administration, Community Board 9 remains grounds for dialogue among community residents, the student body, faculty and Columbia administrators.
+                </div>
+            <div class="step" id="step-42" data-map="map3">
+                <p>
+                “I am hopeful that they will see the value of working with their communities and uplifting the needs of their communities and becoming not just a good neighbor, but a part of that community,” Hoang said. “So recognizing that our fortunes fall and rise together.”
+                </div>
+        </div>
+
+    </section>
+
+    <script src="https://unpkg.com/intersection-observer@0.5.1/intersection-observer.js"></script>
+    <script src="https://unpkg.com/scrollama"></script>
+    <script src="https://d3js.org/d3.v4.min.js" charset="utf-8"></script>
+    <!-- <script src="./scripts/ai2html-resizer.js"></script> -->
+    <script src="./scripts/scrollyscript.js"></script>
+
+</body>
+
+</html>

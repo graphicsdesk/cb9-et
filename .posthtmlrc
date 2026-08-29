@@ -7,12 +7,38 @@
       "root": "./src/partials",
       "locals": {
         "top": [],
-        "body": [],
+        "body": [
+          {
+            "type": "graphic",
+            "value": {
+              "asset": "scrolly.html"
+            }
+          },
+          {
+            "type": "text",
+            "value": "<i>City News Deputy Editor Lara Harmankaya can be contacted at </i><a href=\"mailto:lara.harmankaya@columbiaspectator.com\"><i>lara.harmankaya@columbiaspectator.com</i></a><i>. Follow Spectator on X </i><a href=\"https://twitter.com/columbiaspec?lang=en\"><i>@ColumbiaSpec</i></a><i>.</i>"
+          },
+          {
+            "type": "text",
+            "value": "<i>Data Visualization Deputy Editor Emily Ta can be contacted at </i><a href=\"mailto:emily.ta@columbiaspectator.com\"><i>emily.ta@columbiaspectator.com</i></a><i>. </i><i>Follow Spectator on X </i><a href=\"https://twitter.com/columbiaspec?lang=en\"><i>@ColumbiaSpec</i></a><i>.</i>"
+          },
+          {
+            "type": "text",
+            "value": "<b><i>Want to keep up with breaking news? Subscribe to our </i></b><a href=\"https://columbiaspectator.us4.list-manage.com/subscribe?u=a3d2eeb1ae5560ca04f82f042&id=e51c51d62d\"><b><i>email newsletter</i></b></a><b><i> and like Spectator on </i></b><a href=\"https://www.facebook.com/columbiaspectator\"><b><i>Facebook</i></b></a><b><i>. </i></b>"
+          }
+        ],
+        "headline": "Beyond the campus gates: Community Board 9 and Columbia’s role in West Harlem",
+        "dek": "The University’s complex history with the West Harlem community involves negotiation and investment, from gate closures to a controversial expansion that has led to millions of dollars in community benefits.",
+        "date": "August 29, 2026",
+        "byline": "By <a href=\"https://www.columbiaspectator.com/contributors/lara-harmankaya/\">Lara Harmankaya</a>",
+        "byline2": "Graphics by <a href=\"https://www.columbiaspectator.com/contributors/emily-ta/\">Emily Ta</a>",
+        "cover_asset": "https://cloudfront-us-east-1.images.arcpublishing.com/spectator/NWEXZFGX2ZHFNAFR3DNOGEHNEE.jpg",
+        "cover_caption": "Anna Fedorova / Photo Contributor",
         "USE_NEWS_NAV": true,
         "USE_EYE_NAV": false,
-        "USE_COVER_HED": false,
+        "USE_COVER_HED": true,
         "IS_EMBED": false,
-        "DOC_URL": null
+        "DOC_URL": "https://docs.google.com/document/d/1hOol0_IzVc7bbk7c2CFDaoTWq6C1l_P0KgKt0dRLqdo/edit?usp=sharing"
       }
     }
   }
